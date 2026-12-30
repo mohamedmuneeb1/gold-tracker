@@ -34,6 +34,10 @@ button{cursor:pointer;border:0;background:none;padding:10px 20px;font:400 16px/1
 .lol .pop{transform-box:fill-box;transform-origin:50% 100%;transition:transform .32s cubic-bezier(.3,1.9,.5,1)}.lol circle,.lol path{transition:fill .15s,stroke .15s}
 #chart .lol text{fill:#fff;font-weight:500;pointer-events:none}.lol.hot .pop{transform:scale(1.28)}.lol.hot .pop circle{fill:var(--ember)}#chart .lol.hot text{fill:#202020}
 #cx,#cd{transition:none}.glide #cx,.glide #cd{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+#plot{position:relative}
+#tip{position:absolute;left:0;top:0;width:164px;padding:12px 13px;background:#fff;border:1px solid var(--ink);border-radius:20px;font-size:13px;line-height:1.35;color:var(--steel);pointer-events:none;transform-origin:var(--ox) 50%;animation:tip .26s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tip{from{opacity:0;transform:scale(.85)}}
+#tip b{display:block;font:400 16px/1.25 var(--head);letter-spacing:-.02em;color:var(--ink)}#tip p{display:flex;white-space:nowrap;justify-content:space-between;gap:8px;margin-top:8px}#tip p span{color:var(--ink);font-weight:500}#tip i{display:block;font-style:normal;text-align:end;color:var(--ink)}
 #rng{display:flex;margin-top:12px;background:var(--ash);border-radius:200px;padding:4px}#rng button{flex:1;padding:0;border-radius:200px}#rng [aria-pressed=true]{background:#fff}
 @media(min-width:900px){#top{padding:60px 0 80px}#top .w{grid-template-columns:320px 1fr;gap:60px;align-items:center}#card{padding:32px 40px 40px}}
 </style>
@@ -42,7 +46,7 @@ button{cursor:pointer;border:0;background:none;padding:10px 20px;font:400 16px/1
 <select id="unit" aria-label="Unit to chart"></select>
 <p id="now">Loading</p><p id="chg"></p><p id="upd"></p>
 </div><div id="card"><div id="read"><span id="rt" aria-live="polite">Touch the graph to read any day</span><button id="pinb" class="pri" hidden>Pin a purchase</button></div>
-<svg id="chart" role="img" aria-label="Price history line chart with purchases pinned"></svg>
+<div id="plot"><svg id="chart" role="img" aria-label="Price history line chart with purchases pinned"></svg><div id="tip" role="status" hidden></div></div>
 <div id="rng" role="group" aria-label="Time range"></div>
 </div></div></header>
 <style>
@@ -157,12 +161,21 @@ for(const l of lol){const w=fw(l.ps.reduce((a,p)=>a+p.b.grams,0)),R=Math.max(18,
 o+='<circle id="cd" r="5" fill="#202020" stroke="#fff" stroke-width="2" visibility="hidden"/>';s.innerHTML=o;geo={X,Y,v,pins,lol,t0,end,W};mark()}
 function mark(){const g=$('cx'),c=$('cd');if(!g||!geo)return;const L=snap&&geo.lol.find(l=>l.id===snap),a=L||sel?geo.v.find(a=>a.t===sel):null;
 for(const e of $('chart').querySelectorAll('.lol'))e.classList.toggle('hot',!!L&&e.dataset.l===L.id);
-$('pinb').hidden=!a||!!L;const vis=a?'visible':'hidden';g.setAttribute('visibility',vis);c.setAttribute('visibility',vis);
+$('pinb').hidden=!a;tip(a&&L);const vis=a?'visible':'hidden';g.setAttribute('visibility',vis);c.setAttribute('visibility',vis);
 if(!a){$('rt').textContent=geo.pins.length?'Bubbles: what you bought. Dashed line: your average, '+f0(tot().avg*cur().p)+' SAR':'Touch the graph to read any day';return}
 const x=geo.X(a.t);g.style.transform=`translateX(${x}px)`;c.style.transform=`translate(${x}px,${geo.Y(a.p)}px)`;
-if(!L){$('rt').textContent=`${fd(a.t)}: ${f2(a.p)} SAR`;return}
-const n=L.ps.length,w=L.ps.reduce((s,p)=>s+p.b.grams,0),pure=L.ps.reduce((s,p)=>s+p.b.grams*p.b.karat/24,0),paid=L.ps.reduce((s,p)=>s+p.b.paid,0)/pure*cur().p;
-$('rt').textContent=n>1?`${n} purchases, ${fw(w)} g in total. You paid ${f2(paid)} on average`:`Bought ${fw(w)} g on ${fd(L.ps[0].t)}. You paid ${f2(paid)}, market was ${f2(a.p)}`}
+$('rt').textContent=`${fd(a.t)}: ${f2(a.p)} SAR`}
+// The floating bubble: what was paid against the market then and now, all for the charted unit.
+let tipFor='';
+function tip(L){const e=$('tip');if(!L){e.hidden=true;tipFor='';return}
+const pw=p=>p.b.grams*p.b.karat/24,near=t=>geo.v.reduce((q,a)=>Math.abs(a.t-t)<Math.abs(q.t-t)?a:q).p;
+let w=0,pure=0,cost=0,mk=0;for(const p of L.ps){w+=p.b.grams;pure+=pw(p);cost+=p.b.paid;mk+=near(p.t)*pw(p)}
+const paid=cost/pure*cur().p,then=mk/pure,now=geo.v.at(-1).p,n=L.ps.length,fm=x=>Math.abs(x)>=1e3?f0(x):f2(x),dif=x=>`<i>${signed(x-paid,paid>=1e3?f0:f2)} (${signed((x/paid-1)*100,v=>v.toFixed(1))}%)</i>`;
+const html=`<b>${n>1?n+' purchases, '+fw(w)+' g':fw(w)+' g of '+L.ps[0].b.karat+'K'}</b><p>${n>1?'Avg paid':'You paid'}<span>${fm(paid)}</span></p><p>Market then<span>${fm(then)}</span></p>${dif(then)}<p>Market now<span>${fm(now)}</span></p>${dif(now)}`;
+if(tipFor!==L.id){e.hidden=true;e.offsetWidth}
+if(e.innerHTML!==html)e.innerHTML=html;e.hidden=false;tipFor=L.id;
+const TW=e.offsetWidth,TH=e.offsetHeight,left=L.bx>geo.W/2,x=left?Math.max(-12,L.bx-30-TW):Math.min(geo.W+12-TW,L.bx+30),hits=x<L.bx+26&&x+TW>L.bx-26;
+e.style.left=x+'px';e.style.top=Math.max(4,Math.min(268-TH,hits?L.by+30:L.by-22))+'px';e.style.setProperty('--ox',left?'100%':'0%')}
 // Magnetic drag: grabs a bubble within 16px and holds it until 26px away.
 function pick(e){if(!geo)return;const x=e.clientX-$('chart').getBoundingClientRect().left,was=snap,d=l=>Math.abs(l.x-x),held=geo.lol.find(l=>l.id===snap),near=[...geo.lol].sort((a,b)=>d(a)-d(b))[0];
 const L=near&&d(near)<=16?near:held&&d(held)<=26?held:null;snap=L?L.id:null;
