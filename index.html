@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold tracker</title>
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gold tracker"><meta name="theme-color" content="#efefef">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#202020;--steel:#4d4d4d;--ash:#efefef;--ivory:#ebe6dd;--mist:#e8e8e8;--ember:#ff682c;--brass:#816729;--head:"PolySans","Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.w{max-width:1200px;margin:auto;padding:0 20px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.02em}h2{font-size:32px;line-height:1.19}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:0}
+button{cursor:pointer;border:0;background:none;padding:10px 20px;font:400 16px/1 var(--head);letter-spacing:-.02em}
+.pri,.gh{border-radius:200px}.pri{background:var(--ink);color:#fff}.gh{border:1px solid var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mut{color:var(--steel);font-size:14px;line-height:1.43}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:var(--ash);padding:24px 0 36px}#top .w{display:grid;gap:20px}
+#top h1{font-size:18px;line-height:1.25}
+#unit{width:100%;margin-top:16px;padding:0 12px;border:1px solid var(--ink);background:transparent;font-family:var(--head)}
+#unit option,#unit optgroup{background:#fff;color:#202020}
+#now{font:400 clamp(46px,14vw,66px)/.95 var(--head);letter-spacing:-.02em;margin-top:22px}#now small{font-size:18px;letter-spacing:0}
+#chg{margin-top:12px;font-weight:500}#upd{font-size:14px;color:var(--steel)}
+#card{background:#fff;border-radius:20px;padding:16px}
+#read{display:flex;justify-content:space-between;align-items:center;gap:12px;height:62px;font-size:14px;line-height:1.35;color:var(--steel)}
+#read button{flex:none}
+#chart{display:block;width:100%;height:300px;touch-action:pan-y;cursor:crosshair}
+#chart text{font:13px Inter,system-ui,sans-serif;fill:#4d4d4d}
+#chart{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.lol .pop{transform-box:fill-box;transform-origin:50% 100%;transition:transform .32s cubic-bezier(.3,1.9,.5,1)}.lol circle,.lol path{transition:fill .15s,stroke .15s}
+#chart .lol text{fill:#fff;font-weight:500;pointer-events:none}.lol.hot .pop{transform:scale(1.28)}.lol.hot .pop circle{fill:var(--ember)}#chart .lol.hot text{fill:#202020}
+#cx,#cd{transition:none}.glide #cx,.glide #cd{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+#rng{display:flex;margin-top:12px;background:var(--ash);border-radius:200px;padding:4px}#rng button{flex:1;padding:0;border-radius:200px}#rng [aria-pressed=true]{background:#fff}
+@media(min-width:900px){#top{padding:60px 0 80px}#top .w{grid-template-columns:320px 1fr;gap:60px;align-items:center}#card{padding:32px 40px 40px}}
+</style>
+<header id="top"><div class="w"><div>
+<h1>Gold price in Saudi Arabia</h1>
+<select id="unit" aria-label="Unit to chart"></select>
+<p id="now">Loading</p><p id="chg"></p><p id="upd"></p>
+</div><div id="card"><div id="read"><span id="rt" aria-live="polite">Touch the graph to read any day</span><button id="pinb" class="pri" hidden>Pin a purchase</button></div>
+<svg id="chart" role="img" aria-label="Price history line chart with purchases pinned"></svg>
+<div id="rng" role="group" aria-label="Time range"></div>
+</div></div></header>
+<style>
+section{padding:48px 0}.ash{background:var(--ash)}
+#gold{display:grid;gap:12px;margin-top:20px}
+.tile{border-radius:20px;background:var(--ash);padding:20px}#main{background:var(--ivory);padding:24px 20px}
+#pl{font:400 clamp(44px,13vw,66px)/.95 var(--head);letter-spacing:-.02em;margin:6px 0 8px}
+#cmp{display:grid;gap:14px;margin-top:28px}#cmp p{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--steel)}#cmp b{font:400 18px/1.25 var(--head);letter-spacing:-.02em;color:var(--ink)}#cmp i{display:block;height:12px;border-radius:200px;margin-top:6px}
+#st{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}dt{font-size:14px;color:var(--steel)}dd{margin:6px 0 0;font:400 28px/1.15 var(--head);letter-spacing:-.02em}dd small{display:block;font:400 14px/1.43 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--steel);margin-top:8px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media(min-width:900px){section{padding:80px 0}#gold,#st{gap:20px}#gold{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}#st{grid-template-columns:1fr}.tile{padding:28px}#main{padding:40px}}
+</style>
+<main>
+<section><div class="w"><h2>My gold</h2><div id="gold"><div id="main" class="tile"><p class="mut" id="plh">Profit or loss so far</p><p id="pl"></p><p id="pls" class="mut"></p><div id="cmp"></div></div><dl id="st"></dl></div></div></section>
+<style>
+#list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+#list li{background:#fff;border-radius:20px;padding:20px 20px 16px}
+.hd{display:flex;align-items:center;gap:14px}.wt{flex:none;display:grid;place-items:center;min-width:60px;height:60px;padding:0 10px;border-radius:200px;background:var(--ink);color:#fff;font:400 17px/1 var(--head);letter-spacing:-.02em}
+.hd b{display:block;font:400 20px/1.25 var(--head);letter-spacing:-.02em}.nt{margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:18px 0 14px}.nums dd{font-size:20px;margin-top:2px}.nums small{margin-top:2px}
+.a{display:flex;gap:8px}.a button{background:var(--ash);border-radius:200px;padding:10px 18px;font-size:14px}
+@media(min-width:900px){#list{grid-template-columns:1fr 1fr;gap:20px}#list li{padding:28px}}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;padding:20px;margin-top:20px;background:#fff;border-radius:20px}label{font-size:14px;color:var(--steel);display:grid;gap:4px}form input,form select{width:100%;font-size:16px;color:var(--ink);background:#fff;border:1px solid #828282;border-radius:12px;padding:0 12px}
+.act{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#msg:not(:empty){margin-top:12px;font-weight:500}
+#undo{position:fixed;inset:auto 16px 16px;max-width:460px;margin:auto;border-radius:200px;background:#202020;color:#fff;padding:6px 6px 6px 20px;display:flex;justify-content:space-between;align-items:center}
+</style>
+<section class="ash"><div class="w"><div class="bar"><h2>Purchases</h2><button id="add" class="pri">Add purchase</button></div>
+<form id="f" hidden>
+<label>Date<input id="fd" type="date" required></label>
+<label>Total weight (grams)<input id="fg" type="number" inputmode="decimal" step="any" min="0.01" required></label>
+<label>Karat<select id="fk"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option><option value="14">14K</option></select></label>
+<label>Total paid (SAR)<input id="fp" type="number" inputmode="decimal" step="any" min="0.01" required></label>
+<label>Note, optional<input id="fn" maxlength="80"></label>
+<div class="act"><button class="pri" id="fs">Save purchase</button><button type="button" id="fc" class="gh">Cancel</button></div>
+</form><p id="msg" role="status"></p>
+<ul id="list"></ul>
+<div class="act" style="margin-top:20px"><button id="bk" class="gh">Back up</button><button id="rs" class="gh">Restore</button><input id="rf" type="file" accept=".json,application/json" hidden></div>
+<p class="mut" style="margin-top:12px">Purchases are saved only on this device. Keep a backup, because clearing the browser's data deletes them.</p></div></section>
+<style>
+#all{width:100%;border-collapse:collapse;margin-top:12px}#all td{border-top:1px solid var(--mist);padding:0;text-align:end}#all td:first-child{text-align:start}#all th{text-align:start;padding:32px 0 8px;font:400 18px/1.25 var(--head);letter-spacing:-.02em;color:var(--brass)}
+#all button{padding:8px 0;text-align:start;width:100%;font:400 16px/1.3 Inter,system-ui,sans-serif;letter-spacing:0}#all .c{padding-inline-start:14px;font-size:14px;color:var(--steel)}#all .on button{text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:4px;font-weight:500}
+footer{background:var(--ash);padding:40px 0 80px}footer p{max-width:68ch;margin-bottom:12px}a{color:inherit;text-decoration-color:var(--ember);text-underline-offset:3px}
+</style>
+<section><div class="w"><h2>All prices today</h2><p class="mut">In riyals, with the change from the day before. Tap one to chart it.</p><table id="all"></table></div></section>
+<footer class="mut"><div class="w">
+<p>Current prices come from <a href="https://saudigoldprice.com/">saudigoldprice.com</a>, read about once an hour, so they are a snapshot and not live.</p>
+<p>The site publishes only seven days of history. Older days use a public daily gold rate in riyals, from March 2024, and World Bank monthly averages before that. Both can differ from the site by around 1%. Past bar, coin and shop prices apply the site's current markup to the gram price of that day.</p>
+<p>Value today is the raw metal value of your gold at the site's gram price for its karat. A shop buying from you may pay less.</p>
+</div></footer></main>
+<div id="undo" hidden role="status"><span>Purchase deleted</span><button id="ub">Undo</button></div>
+<script>
+// Storage: purchases stay in this browser, prices come from live.json.
+{
+const KEY='gold-purchases',load=()=>JSON.parse(localStorage.getItem(KEY)||'{}'),subs={};
+const shot=o=>({docs:Object.entries(o).map(([id,v])=>({id,data:()=>v}))});
+const save=o=>{localStorage.setItem(KEY,JSON.stringify(o));subs.purchases?.(shot(o))};
+// The raw copy is newer than the hosted one, which waits for the site to rebuild.
+const RAW='https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+(location.pathname.split('/')[1]||'gold-tracker')+'/main/live.json';
+const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const prices=async()=>{try{const o=await get(RAW).catch(()=>get('live.json'));subs.prices?.(shot(o))}catch{}};
+window.claude={use:async()=>({
+collection:c=>({onSnapshot(f,err){subs[c]=f;if(c==='prices')return prices();try{f(shot(load()))}catch{err()}}}),
+doc:p=>{const id=p.slice(p.indexOf('/')+1);return{set:async v=>{const o=load();o[id]=v;save(o)},delete:async()=>{const o=load();delete o[id];save(o)}}}})};
+navigator.storage?.persist?.();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)prices()});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const OZ=31.1035,DAY=864e5;
+// k: multiple of the 24K gram price. p: grams of pure gold in the unit. off: riyals taken off.
+const G=(id,n,k,p,off)=>({id,n,k,p,off:off||0});
+const GROUPS=[
+['Per gram',[G('g24','24K gram',1,1),G('g22','22K gram',22/24,22/24),G('g21','21K gram',21/24,21/24),G('g18','18K gram',.75,.75),G('g14','14K gram',14/24,14/24),G('oz','Ounce, spot',OZ,OZ)]],
+['24K bars, buying price',[G('b1','1 g bar',1.1,1),G('b2_5','2.5 g bar',2.625,2.5),G('b5','5 g bar',5.2,5),G('b10','10 g bar',10.28,10),G('b20','20 g bar',20.42,20),G('b50','50 g bar',50.7,50),G('b100','100 g bar',101.2,100),G('b500','Half kilo bar',504.4,500),G('b1000','1 kilo bar',1007,1000),G('tola','Tola bar (تولة)',11.9904,11.664),G('ozhalf','Half ounce bar (نصف أونصة)',15.9094,OZ/2),G('ozbar','Ounce bar (أونصة)',31.6633,OZ),G('awqiya','Awqiya bar (أوقية)',30.375,30)]],
+['Gold pound, 8 g (جنيه)',[G('p21','21K pound',8.4,7),G('p22','22K pound',8.8,8*22/24),G('p24','24K pound',9.6,8)]],
+['Shop price per gram',[G('n22','22K new, you buy',22/24*1.17,22/24),G('n21','21K new, you buy',21/24*1.18,21/24),G('n18','18K new, you buy',.75*1.34,.75),G('u22','22K used, you sell',22/24,22/24,5),G('u21','21K used, you sell',21/24,21/24,5),G('u18','18K used, you sell',.75,.75,5)]]];
+const U=GROUPS.flatMap(g=>g[1]),RANGES=[['1M',31],['3M',92],['1Y',366],['3Y',1096],['20Y',7400]];
+const f2=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),f0=n=>Math.round(n).toLocaleString('en-US'),fw=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const ts=d=>Date.parse(d+'T00:00:00Z'),fd=(t,o)=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',...o});
+const today=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let base=[],live=new Map,rows=[],buys=[],unit='g24',range='1Y',sel=null,snap=null,gt=0,editId=null,db=null,ready=false,geo=null,failed='';
+try{const s=JSON.parse(localStorage.gold||'{}');if(U.some(u=>u.id===s.unit))unit=s.unit;if(RANGES.some(r=>r[0]===s.range))range=s.range}catch{}
+const keep=()=>{try{localStorage.gold=JSON.stringify({unit,range})}catch{}};
+const cur=()=>U.find(u=>u.id===unit);
+const price=(u,r)=>{const c=u.k*r.g-u.off,x=r.u&&r.u[u.id];return typeof x==='number'&&Math.abs(x/c-1)<.15?x:c};
+const cls=n=>n>=0?'up':'down',sg=n=>n>=0?'+':'\u2212',signed=(n,f)=>sg(n)+f(Math.abs(n));
+function merge(){const m=new Map(base.map(r=>[r.d,r]));for(const[d,r]of live)m.set(d,r);rows=[...m.values()].sort((a,b)=>a.t-b.t)}
+function head(){const u=cur(),r=rows.at(-1),q=rows.at(-2);if(!r)return;const p=price(u,r),c=p-price(u,q);
+$('now').innerHTML=f2(p)+' <small>SAR</small>';$('chg').textContent=signed(c,f2)+' ('+signed(c/price(u,q)*100,f2)+'%) from '+fd(q.t,{year:undefined});
+const old=(ts(today())-r.t)/DAY;$('upd').textContent=(old>1.5?'Not updated since ':'Updated ')+fd(r.t,{year:undefined})+(r.at?', '+r.at:'')}
+function draw(){const s=$('chart'),W=s.clientWidth,H=300;if(!W||!rows.length)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const u=cur(),end=rows.at(-1).t,days=RANGES.find(r=>r[0]===range)[1],t0=Math.max(end-days*DAY,rows[0].t),v=rows.filter(r=>r.t>=t0).map(r=>({t:r.t,p:price(u,r)}));
+const pins=buys.map(b=>({b,t:ts(b.date),p:b.paid/(b.grams*b.karat/24)*u.p})).filter(p=>p.t>=t0&&p.t<=end);
+const T=tot(),avg=T&&pins.length?T.avg*u.p:null;
+const ys=v.map(a=>a.p).concat(pins.map(a=>a.p),avg||[]);let lo=Math.min(...ys),hi=Math.max(...ys);const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+const step0=(hi-lo)/4,m=10**Math.floor(Math.log10(step0)),st=[1,2,2.5,5,10].map(x=>x*m).find(x=>x>=step0);
+let top=16;const X=t=>4+(t-t0)/(end-t0)*(W-20),Y=p=>top+(hi-p)/(hi-lo)*(H-30-top);
+if(pins.length)top+=Math.max(0,64-Math.min(...pins.map(p=>Y(p.p))));
+// Purchases closer than a bubble's width share one bubble, so none cover each other.
+const lol=[];for(const p of pins.sort((a,b)=>a.t-b.t)){const x=X(p.t),l=lol.at(-1);if(l&&x-l.x<38){l.ps.push(p);l.x=l.ps.reduce((a,q)=>a+X(q.t),0)/l.ps.length}else lol.push({x,ps:[p]})}
+for(const l of lol){l.id=l.ps[0].b.id;l.bx=Math.min(W-24,Math.max(24,l.x));l.by=Math.min(...l.ps.map(p=>Y(p.p)))-38}
+let o='';
+for(let y=Math.ceil(lo/st)*st;y<=hi;y+=st)o+=`<path d="M0 ${Y(y)}H${W}" stroke="#e8e8e8"/><text x="0" y="${Y(y)-4}">${y.toLocaleString('en-US',{maximumFractionDigits:st<1?1:0})}</text>`;
+const n=W<500?3:5;for(let i=0;i<=n;i++){const t=t0+(end-t0)*i/n;o+=`<text x="${X(t)}" y="${H-6}" text-anchor="${i?i===n?'end':'middle':'start'}">${fd(t,days<100?{year:undefined}:days>2000?{day:undefined,month:undefined}:{day:undefined,year:'2-digit'})}</text>`}
+if(avg)o+=`<path d="M0 ${Y(avg)}H${W}" stroke="#816729" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+o+=`<path d="M${v.map(a=>X(a.t).toFixed(1)+' '+Y(a.p).toFixed(1)).join('L')}" fill="none" stroke="#ff682c" stroke-width="2" stroke-linejoin="round"/>`;
+o+='<g id="cx" visibility="hidden"><path d="M0 10V270" stroke="#202020"/></g>';
+for(const l of lol){const w=fw(l.ps.reduce((a,p)=>a+p.b.grams,0)),R=Math.max(18,10+w.length*3.6);o+=`<g class="lol" data-l="${esc(l.id)}">${l.ps.map(p=>`<path d="M${X(p.t)} ${Y(p.p)}L${l.bx} ${l.by}" stroke="#202020" stroke-width="2"/><circle cx="${X(p.t)}" cy="${Y(p.p)}" r="4" fill="#202020" stroke="#fff" stroke-width="1.5"/>`).join('')}<g class="pop"><circle cx="${l.bx}" cy="${l.by}" r="${R}" fill="#202020" stroke="#fff" stroke-width="2"/><text x="${l.bx}" y="${l.by+4.5}" text-anchor="middle">${w} g</text></g></g>`}
+o+='<circle id="cd" r="5" fill="#202020" stroke="#fff" stroke-width="2" visibility="hidden"/>';s.innerHTML=o;geo={X,Y,v,pins,lol,t0,end,W};mark()}
+function mark(){const g=$('cx'),c=$('cd');if(!g||!geo)return;const L=snap&&geo.lol.find(l=>l.id===snap),a=L||sel?geo.v.find(a=>a.t===sel):null;
+for(const e of $('chart').querySelectorAll('.lol'))e.classList.toggle('hot',!!L&&e.dataset.l===L.id);
+$('pinb').hidden=!a||!!L;const vis=a?'visible':'hidden';g.setAttribute('visibility',vis);c.setAttribute('visibility',vis);
+if(!a){$('rt').textContent=geo.pins.length?'Bubbles: what you bought. Dashed line: your average, '+f0(tot().avg*cur().p)+' SAR':'Touch the graph to read any day';return}
+const x=geo.X(a.t);g.style.transform=`translateX(${x}px)`;c.style.transform=`translate(${x}px,${geo.Y(a.p)}px)`;
+if(!L){$('rt').textContent=`${fd(a.t)}: ${f2(a.p)} SAR`;return}
+const n=L.ps.length,w=L.ps.reduce((s,p)=>s+p.b.grams,0),pure=L.ps.reduce((s,p)=>s+p.b.grams*p.b.karat/24,0),paid=L.ps.reduce((s,p)=>s+p.b.paid,0)/pure*cur().p;
+$('rt').textContent=n>1?`${n} purchases, ${fw(w)} g in total. You paid ${f2(paid)} on average`:`Bought ${fw(w)} g on ${fd(L.ps[0].t)}. You paid ${f2(paid)}, market was ${f2(a.p)}`}
+// Magnetic drag: grabs a bubble within 16px and holds it until 26px away.
+function pick(e){if(!geo)return;const x=e.clientX-$('chart').getBoundingClientRect().left,was=snap,d=l=>Math.abs(l.x-x),held=geo.lol.find(l=>l.id===snap),near=[...geo.lol].sort((a,b)=>d(a)-d(b))[0];
+const L=near&&d(near)<=16?near:held&&d(held)<=26?held:null;snap=L?L.id:null;
+const t=L?L.ps.at(-1).t:geo.t0+(x-4)/(geo.W-20)*(geo.end-geo.t0);let q=geo.v[0];for(const a of geo.v)if(Math.abs(a.t-t)<Math.abs(q.t-t))q=a;sel=q.t;
+if(snap!==was){const c=$('chart').classList;c.add('glide');clearTimeout(gt);gt=setTimeout(()=>c.remove('glide'),220);if(snap)try{navigator.vibrate?.(12)}catch{}}
+mark()}
+function tot(){if(!buys.length||!rows.length)return null;const g=rows.at(-1).g;let w=0,pure=0,cost=0;for(const b of buys){w+=b.grams;pure+=b.grams*b.karat/24;cost+=b.paid}return{w,pure,cost,value:pure*g,avg:cost/pure,now:g}}
+function mine(){const T=tot();if(!T){$('pl').textContent=ready?'No purchases yet':failed?'Not available':'Loading';$('pls').textContent=ready?'Add one to see your value, cost and profit.':'';$('st').innerHTML=$('cmp').innerHTML='';$('plh').textContent='';$('pl').className='';$('list').innerHTML='';return}
+const d=T.value-T.cost;$('pl').className=cls(d);$('pl').textContent=signed(d,f0)+' SAR';$('plh').textContent=(d>=0?'Profit':'Loss')+' so far';$('pls').textContent=signed(d/T.cost*100,f2)+'% on what you paid';
+const mx=Math.max(T.cost,T.value);$('cmp').innerHTML=[['Total cost',T.cost,'var(--ink)'],['Worth today',T.value,'var(--ember)']].map(a=>`<div><p>${a[0]}<b>${f0(a[1])} SAR</b></p><i style="width:${a[1]/mx*100}%;background:${a[2]}"></i></div>`).join('');
+$('st').innerHTML=[['Total gold',fw(T.w)+' g',(Math.abs(T.w-T.pure)>.005?fw(T.pure)+' g of pure gold':'24K')+', '+buys.length+(buys.length>1?' purchases':' purchase')],['Average buying price',f2(T.avg),'SAR per 24K gram. Today it is '+f2(T.now)]].map(a=>`<div class="tile"><dt>${a[0]}</dt><dd>${a[1]}<small>${a[2]}</small></dd></div>`).join('');
+$('list').innerHTML=[...buys].sort((a,b)=>b.date.localeCompare(a.date)).map(b=>{const v=b.grams*b.karat/24*T.now,d=v-b.paid;return`<li><div class="hd"><span class="wt">${fw(b.grams)} g</span><div><b>${b.karat}K gold</b><span class="mut">${fd(ts(b.date))}, ${f2(b.paid/b.grams)} per gram</span></div></div>${b.note?`<p class="mut nt">${esc(b.note)}</p>`:''}<dl class="nums"><div><dt>Paid</dt><dd>${f0(b.paid)}</dd></div><div><dt>Worth today</dt><dd>${f0(v)}</dd></div><div><dt>${d>=0?'Profit':'Loss'}</dt><dd>${signed(d,f0)}<small>${signed(d/b.paid*100,f2)}%</small></dd></div></dl><div class="a"><button data-e="${esc(b.id)}">Edit</button><button data-x="${esc(b.id)}">Delete</button></div></li>`}).join('')}
+function list(){const r=rows.at(-1),q=rows.at(-2);if(!r)return;$('all').innerHTML=GROUPS.map(g=>`<tbody><tr><th colspan="3">${g[0]}</th></tr>${g[1].map(u=>{const p=price(u,r),c=p-price(u,q);return`<tr class="${u.id===unit?'on':''}"><td><button data-u="${u.id}">${u.n}</button></td><td>${f2(p)}</td><td class="c ${cls(c)}">${signed(c,f2)}</td></tr>`}).join('')}</tbody>`).join('')}
+function all(){merge();head();mine();draw();list()}
+function setUnit(id){unit=id;$('unit').value=id;keep();head();draw();list()}
+function setRange(r){range=r;for(const b of $('rng').children)b.setAttribute('aria-pressed',b.textContent===r);keep();draw()}
+function open(b,date){editId=b?b.id:null;$('f').hidden=false;$('fd').max=today();$('fd').value=b?b.date:date||today();$('fg').value=b?b.grams:'';$('fk').value=b?b.karat:24;$('fp').value=b?b.paid:'';$('fn').value=b?b.note||'':'';$('fs').textContent=b?'Save changes':'Save purchase';$('msg').textContent='';$('f').scrollIntoView({block:'center'});$('fg').focus({preventScroll:true})}
+function close(){$('f').hidden=true;$('f').reset();editId=null}
+const say=m=>$('msg').textContent=m;
+$('unit').innerHTML=GROUPS.map(g=>`<optgroup label="${g[0]}">${g[1].map(u=>`<option value="${u.id}">${u.n}</option>`).join('')}</optgroup>`).join('');$('unit').value=unit;
+$('unit').onchange=e=>setUnit(e.target.value);
+$('rng').innerHTML=RANGES.map(r=>`<button aria-pressed="${r[0]===range}">${r[0]}</button>`).join('');$('rng').onclick=e=>{if(e.target.tagName==='BUTTON')setRange(e.target.textContent)};
+$('chart').addEventListener('pointerdown',e=>{try{$('chart').setPointerCapture(e.pointerId)}catch{}pick(e)});$('chart').addEventListener('pointermove',pick);
+$('pinb').onclick=()=>open(null,new Date(sel).toISOString().slice(0,10));$('add').onclick=()=>open();$('fc').onclick=close;
+$('all').onclick=e=>{const b=e.target.closest('[data-u]');if(b){setUnit(b.dataset.u);scrollTo({top:0,behavior:'smooth'})}};
+$('f').onsubmit=async e=>{e.preventDefault();if(!db||!ready)return say('Purchases are not connected yet. Try again in a moment.');
+const b={date:$('fd').value,grams:+$('fg').value,karat:+$('fk').value,paid:+$('fp').value,note:$('fn').value.trim()},id=editId||'b'+Date.now().toString(36);$('fs').disabled=true;
+try{await db.doc('purchases/'+id).set(b);close();say('')}catch{say('That did not save. Check your connection and try again.')}$('fs').disabled=false};
+let gone=null,ut;
+$('list').onclick=async e=>{const E=e.target.dataset;if(E.e)open(buys.find(b=>b.id===E.e));if(E.x){const b=buys.find(b=>b.id===E.x);try{await db.doc('purchases/'+b.id).delete();if(editId===b.id)close();gone=b;$('undo').hidden=false;clearTimeout(ut);ut=setTimeout(()=>$('undo').hidden=true,8000)}catch{say('That did not delete. Try again.')}}};
+$('bk').onclick=async()=>{const f=new File([JSON.stringify(buys)],'gold-purchases-'+today()+'.json',{type:'application/json'});
+try{if(navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
+$('rs').onclick=()=>$('rf').click();
+$('rf').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const L=JSON.parse(await file.text());if(!Array.isArray(L))throw 0;let n=0;
+for(const b of L)if(/^\d{4}-\d\d-\d\d$/.test(b.date)&&b.grams>0&&b.karat>0&&b.paid>0){await db.doc('purchases/'+String(b.id||'b'+Date.now()+n)).set({date:b.date,grams:+b.grams,karat:+b.karat,paid:+b.paid,note:String(b.note||'').slice(0,80)});n++}
+say(n?n+(n>1?' purchases':' purchase')+' restored.':'That file has no purchases in it.')}catch{say('That file is not a backup from this app.')}};
+$('ub').onclick=async()=>{const{id,...b}=gone;$('undo').hidden=true;try{await db.doc('purchases/'+id).set(b)}catch{say('Undo did not save. Add the purchase again.')}};
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+const ids=['fd','fg','fk','fp','fn'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({open:!$('f').hidden,editId,v:ids.map(i=>$(i).value)}));
+const back=d=>{if(d?.open){open();editId=d.editId;ids.forEach((x,i)=>$(x).value=d.v[i]);if(editId)$('fs').textContent='Save changes'}};
+hot?.ready?hot.ready(back):back(hot?.data);
+fetch('prices.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{base=t.trim().split('\n').slice(1).map(l=>{const[d,g]=l.split(',');return{d,t:ts(d),g:+g}});all()}).catch(()=>{if(!rows.length)$('now').textContent='Prices did not load'});
+(async()=>{const fail=()=>{if(!ready){failed=1;say('Your purchases could not be loaded. Check that private browsing is off, then reopen the page.');mine()}};const tm=setTimeout(fail,15000);
+db=await window.claude?.use?.('db');if(!db)return fail();
+db.collection('prices').onSnapshot(s=>{live=new Map;for(const x of s.docs){const v=x.data();if(/^\d{4}-\d\d-\d\d$/.test(x.id)&&v.g24>0)live.set(x.id,{d:x.id,t:ts(x.id),g:+v.g24,u:v.units,at:/^\d\d:\d\d$/.test(v.time)?v.time:''})}all()},()=>{});
+db.collection('purchases').onSnapshot(s=>{clearTimeout(tm);ready=true;failed='';buys=s.docs.map(x=>{const v=x.data();return{id:x.id,date:String(v.date),grams:+v.grams,karat:+v.karat,paid:+v.paid,note:v.note||''}}).filter(b=>b.grams>0&&b.karat>0&&b.paid>0&&ts(b.date));if($('msg').textContent.startsWith('Your purchases'))say('');all()},fail)})();
+}
+</script></body></html>
