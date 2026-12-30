@@ -19,6 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--text);f
 h1,h2,p{margin:0}h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.02em}h2{font-size:32px;line-height:1.19}
 button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:0}
 button{cursor:pointer;border:0;background:none;padding:10px 20px;font:400 16px/1 var(--head);letter-spacing:-.02em}
+.m{white-space:nowrap}.sar{display:inline-block;width:.72em;height:.8em;fill:currentColor;vertical-align:-.06em}
 .pri,.gh{border-radius:200px}.pri{background:var(--ink);color:var(--on)}
 select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23202020' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E");background-position:right 18px center;background-repeat:no-repeat}
 [data-t=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23f4f1ea' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E")}
@@ -38,7 +39,7 @@ option{padding:10px 14px;border-radius:12px}option:hover,option:focus-visible{ba
 #top h1{font-size:18px;line-height:1.25}
 #unit{width:100%;padding:0 20px;border:1px solid var(--ink);border-radius:200px;background-color:transparent;font-family:var(--head)}
 .tb{display:flex;justify-content:space-between;align-items:center;gap:12px;grid-column:1/-1}.tb div{display:flex;gap:8px;flex:none}.tb button{background:var(--card);border-radius:200px;padding:0 16px;font-size:15px}#th{width:44px;padding:0;display:grid;place-items:center}#th svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#now{font:400 clamp(46px,14vw,66px)/.95 var(--head);letter-spacing:-.02em;margin-top:22px}#now small{font-size:18px;letter-spacing:0}
+#now{font:400 clamp(46px,14vw,66px)/.95 var(--head);letter-spacing:-.02em;margin-top:22px}
 #chg{margin-top:12px;font-weight:500}#upd{font-size:14px;color:var(--steel)}
 #card{background:var(--card);border-radius:20px;padding:16px}
 #read{display:flex;justify-content:space-between;align-items:center;gap:12px;height:62px;font-size:14px;line-height:1.35;color:var(--steel)}
@@ -50,12 +51,13 @@ option{padding:10px 14px;border-radius:12px}option:hover,option:focus-visible{ba
 #chart .lol text{fill:var(--on);font-weight:500;pointer-events:none}.lol.hot .pop{transform:scale(1.28)}.lol.hot .pop circle{fill:var(--ember)}#chart .lol.hot text{fill:#202020}
 #cx,#cd{transition:none}.glide #cx,.glide #cd{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 #plot{position:relative}
-#tip{position:absolute;left:0;top:0;width:164px;padding:12px 13px;background:var(--card);border:1px solid var(--ink);border-radius:20px;font-size:13px;line-height:1.35;color:var(--steel);pointer-events:none;transform-origin:var(--ox) 50%;animation:tip .26s cubic-bezier(.3,1.5,.5,1)}
+#tip{position:absolute;left:0;top:0;width:174px;padding:12px 13px;background:var(--card);border:1px solid var(--ink);border-radius:20px;font-size:13px;line-height:1.35;color:var(--steel);pointer-events:none;transform-origin:var(--ox) 50%;animation:tip .26s cubic-bezier(.3,1.5,.5,1)}
 @keyframes tip{from{opacity:0;transform:scale(.85)}}
-#tip b{display:block;font:400 16px/1.25 var(--head);letter-spacing:-.02em;color:var(--ink)}#tip p{display:flex;white-space:nowrap;justify-content:space-between;gap:8px;margin-top:8px}#tip p span{color:var(--ink);font-weight:500}#tip i{display:block;font-style:normal;text-align:end;color:var(--ink)}
+#tip b{display:block;font:400 16px/1.25 var(--head);letter-spacing:-.02em;color:var(--ink)}#tip p{display:flex;white-space:nowrap;justify-content:space-between;gap:8px;margin-top:8px}#tip p>span{color:var(--ink);font-weight:500}#tip i{display:block;font-style:normal;text-align:end;color:var(--ink)}
 #rng{display:flex;margin-top:12px;background:var(--ash);border-radius:200px;padding:4px}#rng button{flex:1;padding:0;border-radius:200px}#rng [aria-pressed=true]{background:var(--card)}[data-t=dark] #rng [aria-pressed=true]{background:#4a4641}[lang=ar] #rng button{font-size:14px}[lang=ar] #all td:not(:first-child){text-align:right}[lang=ar] #pl,[lang=ar] #now{line-height:1.15}
 @media(min-width:900px){#top{padding:60px 0 80px}#top .w{grid-template-columns:320px 1fr;gap:60px;align-items:center}#card{padding:32px 40px 40px}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sar" viewBox="0 0 1124.14 1256.39"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></symbol></svg>
 <header id="top"><div class="w"><div class="tb"><h1 data-i="h1"></h1><div><button id="lg"></button><button id="th"></button></div></div><div>
 <select id="unit" data-a="unit"></select>
 <p id="now" data-i="loading"></p><p id="chg"></p><p id="upd"></p>
@@ -144,16 +146,16 @@ unit:['Unit to chart','الوحدة المعروضة في الرسم'],chart:['P
 other:['العربية','English'],dark:['Switch to dark mode','التبديل إلى الوضع الداكن'],light:['Switch to light mode','التبديل إلى الوضع الفاتح'],
 sar:['SAR','ريال'],g:['g','جم'],from:['from','عن'],upd:['Updated ','آخر تحديث '],old:['Not updated since ','لم يُحدَّث منذ '],comma:[', ','، '],
 pin:['Pin a purchase','أضف شراء هنا'],touch:['Touch the graph to read any day','المس الرسم لعرض سعر أي يوم'],
-legend:[a=>`Bubbles: what you bought. Dashed line: your average, ${a} SAR`,a=>`الفقاعات: مشترياتك. الخط المتقطع: متوسط سعر شرائك، ${a} ريال`],
+legend:[a=>`Bubbles: what you bought. Dashed line: your average, ${a}`,a=>`الفقاعات: مشترياتك. الخط المتقطع: متوسط سعر شرائك، ${a}`],
 kt:[k=>k+'K',k=>'عيار '+k],of:[(w,k)=>`${w} g of ${k}K`,(w,k)=>`${w} جم عيار ${k}`],many:[(n,w)=>`${n} purchases, ${w} g`,(n,w)=>`${count(n)}، ${w} جم`],
 paid1:['You paid','سعر شرائك'],paidn:['Avg paid','متوسط شرائك'],then:['Market then','السوق حينها'],nowm:['Market now','السوق الآن'],
 mine:['My gold','ذهبي'],none:['No purchases yet','لا توجد مشتريات بعد'],na:['Not available','غير متاح'],hint:['Add one to see your value, cost and profit.','أضف عملية شراء لترى القيمة والتكلفة والربح.'],
 profit:['Profit','الربح'],loss:['Loss','الخسارة'],sofar:[x=>x+' so far',x=>x+' حتى الآن'],onpaid:[x=>x+' on what you paid',x=>x+' مما دفعته'],
 cost:['Total cost','إجمالي التكلفة'],worth:['Worth today','القيمة اليوم'],total:['Total gold','إجمالي الذهب'],pure:[x=>x+' g of pure gold',x=>x+' جم ذهب خالص'],np:[n=>n+(n>1?' purchases':' purchase'),count],
-avg:['Average buying price','متوسط سعر الشراء'],avgs:[x=>'SAR per 24K gram. Today it is '+x,x=>'ريال لجرام عيار 24. سعره اليوم '+x],
+avg:['Average buying price','متوسط سعر الشراء'],avgs:[x=>'per 24K gram. Today it is '+x,x=>'لجرام عيار 24. سعره اليوم '+x],
 buys:['Purchases','المشتريات'],add:['Add purchase','إضافة شراء'],kgold:[k=>k+'K gold',k=>'ذهب عيار '+k],pg:[x=>x+' per gram',x=>x+' للجرام'],paid:['Paid','المدفوع'],edit:['Edit','تعديل'],del:['Delete','حذف'],
-date:['Date','التاريخ'],weight:['Total weight (grams)','الوزن الكلي (جرام)'],karat:['Karat','العيار'],paidt:['Total paid (SAR)','المبلغ المدفوع (ريال)'],note:['Note, optional','ملاحظة (اختياري)'],save:['Save purchase','حفظ الشراء'],saveE:['Save changes','حفظ التعديلات'],cancel:['Cancel','إلغاء'],deleted:['Purchase deleted','تم حذف عملية الشراء'],undo:['Undo','تراجع'],
-all:['All prices today','جميع أسعار اليوم'],allp:['In riyals, with the change from the day before. Tap one to chart it.','بالريال، مع التغير عن اليوم السابق. اضغط على أي سعر لعرضه في الرسم.'],
+date:['Date','التاريخ'],weight:['Total weight (grams)','الوزن الكلي (جرام)'],karat:['Karat','العيار'],paidt:['Total paid (§)','المبلغ المدفوع (§)'],note:['Note, optional','ملاحظة (اختياري)'],save:['Save purchase','حفظ الشراء'],saveE:['Save changes','حفظ التعديلات'],cancel:['Cancel','إلغاء'],deleted:['Purchase deleted','تم حذف عملية الشراء'],undo:['Undo','تراجع'],
+all:['All prices today','جميع أسعار اليوم'],allp:['With the change from the day before. Tap one to chart it.','مع التغير عن اليوم السابق. اضغط على أي سعر لعرضه في الرسم.'],
 eWait:['Purchases are not connected yet. Try again in a moment.','لم يتم الاتصال بالمشتريات بعد. حاول مرة أخرى بعد لحظات.'],eSave:['That did not save. Check your connection and try again.','لم يتم الحفظ. تحقق من الاتصال وحاول مرة أخرى.'],eDel:['That did not delete. Try again.','لم يتم الحذف. حاول مرة أخرى.'],eUndo:['Undo did not save. Add the purchase again.','لم يتم التراجع. أضف عملية الشراء من جديد.'],
 eLoad:['Your purchases could not be loaded. Check that private browsing is off, then reopen the page.','تعذر تحميل مشترياتك. تأكد من إيقاف التصفح الخاص ثم أعد فتح الصفحة.'],ePrices:['Prices did not load','تعذر تحميل الأسعار'],
 f1:['Current prices come from','الأسعار الحالية من موقع'],f1b:[', read about once an hour, so they are a snapshot and not live.','، وتُقرأ كل ساعة تقريبًا، فهي ليست لحظية.'],
@@ -161,6 +163,8 @@ f2:["The site publishes only seven days of history. Older days use a public dail
 f3:["Value today is the raw metal value of your gold at the site's gram price for its karat. A shop buying from you may pay less.",'القيمة اليوم هي قيمة الذهب الخام حسب سعر الجرام لعياره في الموقع. قد يدفع لك المحل أقل من ذلك.']
 };
 const _=k=>WORDS[k][lang==='ar'?1:0];
+// The riyal symbol sits to the left of the number in both languages.
+const sym=()=>`<svg class="sar" role="img" aria-label="${_('sar')}"><use href="#sar"/></svg>`,sar=x=>`<span class="m" dir="ltr">${sym()}\u00a0${x}</span>`;
 const OZ=31.1035,DAY=864e5;
 // k: multiple of the 24K gram price. p: grams of pure gold in the unit. off: riyals taken off.
 const G=(id,n,k,p,off)=>({id,n,k,p,off:off||0}),nm=u=>lang==='ar'?AR[u.id]:u.n;
@@ -183,7 +187,7 @@ const price=(u,r)=>{const c=u.k*r.g-u.off,x=r.u&&r.u[u.id];return typeof x==='nu
 const cls=n=>n>=0?'up':'down',sg=n=>n>=0?'+':'\u2212',signed=(n,f,end='')=>'\u2066'+sg(n)+f(Math.abs(n))+end+'\u2069',pct=(n,f=f2)=>signed(n,f,'%');
 function merge(){const m=new Map(base.map(r=>[r.d,r]));for(const[d,r]of live)m.set(d,r);rows=[...m.values()].sort((a,b)=>a.t-b.t)}
 function head(){const u=cur(),r=rows.at(-1),q=rows.at(-2);if(!r)return;const p=price(u,r),c=p-price(u,q);
-$('now').innerHTML=f2(p)+' <small>'+_('sar')+'</small>';$('chg').textContent=signed(c,f2)+' ('+pct(c/price(u,q)*100)+') '+_('from')+' '+fd(q.t,{year:undefined});
+$('now').innerHTML=sar(f2(p));$('chg').textContent=signed(c,f2)+' ('+pct(c/price(u,q)*100)+') '+_('from')+' '+fd(q.t,{year:undefined});
 const old=(ts(today())-r.t)/DAY;$('upd').textContent=_(old>1.5?'old':'upd')+fd(r.t,{year:undefined})+(r.at?_('comma')+r.at:'')}
 function draw(){const s=$('chart'),W=s.clientWidth,H=300;if(!W||!rows.length)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
 const u=cur(),end=rows.at(-1).t,days=RANGES.find(r=>r[0]===range)[1],t0=Math.max(end-days*DAY,rows[0].t),v=rows.filter(r=>r.t>=t0).map(r=>({t:r.t,p:price(u,r)}));
@@ -207,16 +211,16 @@ o+='<circle id="cd" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2
 function mark(){const g=$('cx'),c=$('cd');if(!g||!geo)return;const L=snap&&geo.lol.find(l=>l.id===snap),a=L||sel?geo.v.find(a=>a.t===sel):null;
 for(const e of $('chart').querySelectorAll('.lol'))e.classList.toggle('hot',!!L&&e.dataset.l===L.id);
 $('pinb').hidden=!a;tip(a&&L);const vis=a?'visible':'hidden';g.setAttribute('visibility',vis);c.setAttribute('visibility',vis);
-if(!a){$('rt').textContent=geo.pins.length?_('legend')(f0(tot().avg*cur().p)):_('touch');return}
+if(!a){$('rt').innerHTML=geo.pins.length?_('legend')(sar(f0(tot().avg*cur().p))):_('touch');return}
 const x=geo.X(a.t);g.style.transform=`translateX(${x}px)`;c.style.transform=`translate(${x}px,${geo.Y(a.p)}px)`;
-$('rt').textContent=`${fd(a.t)}: ${f2(a.p)} ${_('sar')}`}
+$('rt').innerHTML=`${fd(a.t)}: ${sar(f2(a.p))}`}
 // The floating bubble: what was paid against the market then and now, all for the charted unit.
 let tipFor='';
 function tip(L){const e=$('tip');if(!L){e.hidden=true;tipFor='';return}
 const pw=p=>p.b.grams*p.b.karat/24,near=t=>geo.v.reduce((q,a)=>Math.abs(a.t-t)<Math.abs(q.t-t)?a:q).p;
 let w=0,pure=0,cost=0,mk=0;for(const p of L.ps){w+=p.b.grams;pure+=pw(p);cost+=p.b.paid;mk+=near(p.t)*pw(p)}
 const paid=cost/pure*cur().p,then=mk/pure,now=geo.v.at(-1).p,n=L.ps.length,fm=x=>Math.abs(x)>=1e3?f0(x):f2(x),dif=x=>`<i>${signed(x-paid,paid>=1e3?f0:f2)} (${pct((x/paid-1)*100,v=>v.toFixed(1))})</i>`;
-const html=`<b>${n>1?_('many')(n,fw(w)):_('of')(fw(w),L.ps[0].b.karat)}</b><p>${_(n>1?'paidn':'paid1')}<span>${fm(paid)}</span></p><p>${_('then')}<span>${fm(then)}</span></p>${dif(then)}<p>${_('nowm')}<span>${fm(now)}</span></p>${dif(now)}`;
+const html=`<b>${n>1?_('many')(n,fw(w)):_('of')(fw(w),L.ps[0].b.karat)}</b><p>${_(n>1?'paidn':'paid1')}<span>${sar(fm(paid))}</span></p><p>${_('then')}<span>${sar(fm(then))}</span></p>${dif(then)}<p>${_('nowm')}<span>${sar(fm(now))}</span></p>${dif(now)}`;
 if(tipFor!==L.id){e.hidden=true;e.offsetWidth}
 if(e.innerHTML!==html)e.innerHTML=html;e.hidden=false;tipFor=L.id;
 const TW=e.offsetWidth,TH=e.offsetHeight,left=L.bx>geo.W/2,x=left?Math.max(-12,L.bx-30-TW):Math.min(geo.W+12-TW,L.bx+30),hits=x<L.bx+26&&x+TW>L.bx-26;
@@ -229,11 +233,11 @@ if(snap!==was){const c=$('chart').classList;c.add('glide');clearTimeout(gt);gt=s
 mark()}
 function tot(){if(!buys.length||!rows.length)return null;const g=rows.at(-1).g;let w=0,pure=0,cost=0;for(const b of buys){w+=b.grams;pure+=b.grams*b.karat/24;cost+=b.paid}return{w,pure,cost,value:pure*g,avg:cost/pure,now:g}}
 function mine(){const T=tot();if(!T){$('pl').textContent=_(ready?'none':failed?'na':'loading');$('pls').textContent=ready?_('hint'):'';$('st').innerHTML=$('cmp').innerHTML='';$('plh').textContent='';$('pl').className='';$('list').innerHTML='';return}
-const d=T.value-T.cost;$('pl').className=cls(d);$('pl').textContent=signed(d,f0)+' '+_('sar');$('plh').textContent=_('sofar')(_(d>=0?'profit':'loss'));$('pls').textContent=_('onpaid')(pct(d/T.cost*100));
-const mx=Math.max(T.cost,T.value);$('cmp').innerHTML=[[_('cost'),T.cost,'var(--ink)'],[_('worth'),T.value,'var(--ember)']].map(a=>`<div><p>${a[0]}<b>${f0(a[1])} ${_('sar')}</b></p><i style="width:${a[1]/mx*100}%;background:${a[2]}"></i></div>`).join('');
-$('st').innerHTML=[[_('total'),fw(T.w)+' '+_('g'),(Math.abs(T.w-T.pure)>.005?_('pure')(fw(T.pure)):_('kt')(24))+_('comma')+_('np')(buys.length)],[_('avg'),f2(T.avg),_('avgs')(f2(T.now))]].map(a=>`<div class="tile"><dt>${a[0]}</dt><dd>${a[1]}<small>${a[2]}</small></dd></div>`).join('');
-$('list').innerHTML=[...buys].sort((a,b)=>b.date.localeCompare(a.date)).map(b=>{const v=b.grams*b.karat/24*T.now,d=v-b.paid;return`<li><div class="hd"><span class="wt">${fw(b.grams)} ${_('g')}</span><div><b>${_('kgold')(b.karat)}</b><span class="mut">${fd(ts(b.date))}${_('comma')}${_('pg')(f2(b.paid/b.grams))}</span></div></div>${b.note?`<p class="mut nt">${esc(b.note)}</p>`:''}<dl class="nums"><div><dt>${_('paid')}</dt><dd>${f0(b.paid)}</dd></div><div><dt>${_('worth')}</dt><dd>${f0(v)}</dd></div><div><dt>${_(d>=0?'profit':'loss')}</dt><dd>${signed(d,f0)}<small>${pct(d/b.paid*100)}</small></dd></div></dl><div class="a"><button data-e="${esc(b.id)}">${_('edit')}</button><button data-x="${esc(b.id)}">${_('del')}</button></div></li>`}).join('')}
-function list(){const r=rows.at(-1),q=rows.at(-2);if(!r)return;$('all').innerHTML=GROUPS.map((g,i)=>`<tbody><tr><th colspan="3">${gn(i)}</th></tr>${g[1].map(u=>{const p=price(u,r),c=p-price(u,q);return`<tr class="${u.id===unit?'on':''}"><td><button data-u="${u.id}">${nm(u)}</button></td><td>${f2(p)}</td><td class="c ${cls(c)}">${signed(c,f2)}</td></tr>`}).join('')}</tbody>`).join('')}
+const d=T.value-T.cost;$('pl').className=cls(d);$('pl').innerHTML=sar(signed(d,f0));$('plh').textContent=_('sofar')(_(d>=0?'profit':'loss'));$('pls').textContent=_('onpaid')(pct(d/T.cost*100));
+const mx=Math.max(T.cost,T.value);$('cmp').innerHTML=[[_('cost'),T.cost,'var(--ink)'],[_('worth'),T.value,'var(--ember)']].map(a=>`<div><p>${a[0]}<b>${sar(f0(a[1]))}</b></p><i style="width:${a[1]/mx*100}%;background:${a[2]}"></i></div>`).join('');
+$('st').innerHTML=[[_('total'),fw(T.w)+' '+_('g'),(Math.abs(T.w-T.pure)>.005?_('pure')(fw(T.pure)):_('kt')(24))+_('comma')+_('np')(buys.length)],[_('avg'),sar(f2(T.avg)),_('avgs')(sar(f2(T.now)))]].map(a=>`<div class="tile"><dt>${a[0]}</dt><dd>${a[1]}<small>${a[2]}</small></dd></div>`).join('');
+$('list').innerHTML=[...buys].sort((a,b)=>b.date.localeCompare(a.date)).map(b=>{const v=b.grams*b.karat/24*T.now,d=v-b.paid;return`<li><div class="hd"><span class="wt">${fw(b.grams)} ${_('g')}</span><div><b>${_('kgold')(b.karat)}</b><span class="mut">${fd(ts(b.date))}${_('comma')}${_('pg')(sar(f2(b.paid/b.grams)))}</span></div></div>${b.note?`<p class="mut nt">${esc(b.note)}</p>`:''}<dl class="nums"><div><dt>${_('paid')}</dt><dd>${sar(f0(b.paid))}</dd></div><div><dt>${_('worth')}</dt><dd>${sar(f0(v))}</dd></div><div><dt>${_(d>=0?'profit':'loss')}</dt><dd>${sar(signed(d,f0))}<small>${pct(d/b.paid*100)}</small></dd></div></dl><div class="a"><button data-e="${esc(b.id)}">${_('edit')}</button><button data-x="${esc(b.id)}">${_('del')}</button></div></li>`}).join('')}
+function list(){const r=rows.at(-1),q=rows.at(-2);if(!r)return;$('all').innerHTML=GROUPS.map((g,i)=>`<tbody><tr><th colspan="3">${gn(i)}</th></tr>${g[1].map(u=>{const p=price(u,r),c=p-price(u,q);return`<tr class="${u.id===unit?'on':''}"><td><button data-u="${u.id}">${nm(u)}</button></td><td>${sar(f2(p))}</td><td class="c ${cls(c)}">${signed(c,f2)}</td></tr>`}).join('')}</tbody>`).join('')}
 function all(){merge();head();mine();draw();list()}
 function setUnit(id){unit=id;$('unit').value=id;keep();head();draw();list()}
 function setRange(r){range=r;for(const b of $('rng').children)b.setAttribute('aria-pressed',b.dataset.r===r);keep();draw()}
@@ -242,7 +246,7 @@ function close(){$('f').hidden=true;$('f').reset();editId=null}
 const say=m=>$('msg').textContent=m;
 // Fills in every fixed word, then redraws the rest in the chosen language.
 function speak(){const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';document.title=_('title');
-for(const e of document.querySelectorAll('[data-i]'))if(e.id!=='now'||!rows.length)e.textContent=_(e.dataset.i);
+for(const e of document.querySelectorAll('[data-i]'))if(e.id!=='now'||!rows.length)e.innerHTML=_(e.dataset.i).replace('§',sym());
 for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',_(e.dataset.a));
 $('lg').textContent=_('other');$('lg').lang=lang==='ar'?'en':'ar';$('fs').textContent=_(editId?'saveE':'save');say('');
 const k=$('fk').value||'24';$('fk').innerHTML=[24,22,21,18,14].map(x=>`<option value="${x}">${_('kt')(x)}</option>`).join('');$('fk').value=k;
