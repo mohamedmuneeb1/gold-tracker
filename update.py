@@ -6,7 +6,11 @@ URL = "https://saudigoldprice.com/"
 
 
 class Rows(HTMLParser):
-    """Collects table rows as lists of cell text, plus all the page's text."""
+    """Collects rows as lists of cell text, plus all the page's text.
+
+    The site builds its tables from divs (divTableRow, divTableCell), so both
+    those and real table tags count.
+    """
 
     def __init__(self):
         super().__init__()
@@ -15,9 +19,10 @@ class Rows(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style"):
             self.skip += 1
-        if tag == "tr":
+        cls = dict(attrs).get("class") or ""
+        if tag == "tr" or "divTableRow" in cls:
             self.rows.append([])
-        if tag in ("td", "th"):
+        if tag in ("td", "th") or "divTableCell" in cls or "divTableHead" in cls:
             if not self.rows:
                 self.rows.append([])
             self.rows[-1].append("")
@@ -26,7 +31,7 @@ class Rows(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
             self.skip = max(0, self.skip - 1)
-        if tag in ("td", "th", "tr", "table"):
+        if tag in ("td", "th", "tr", "table", "div"):
             self.cell = None
 
     def handle_data(self, data):
@@ -95,7 +100,7 @@ def parse(html):
     hour = int(t[1]) % 12 + (12 if t[3].lower() == "p" else 0)
     g = units.get("g24")
     if not g or abs(units.get("g21", 0) / (g * 0.875) - 1) > 0.01 or abs(units.get("oz", 0) / (g * 31.1035) - 1) > 0.01:
-        raise ValueError(f"prices failed the sanity check: {units}")
+        raise ValueError(f"prices failed the sanity check: {units}, {len(p.rows)} rows found")
     return "-".join(d.groups()), f"{hour:02}:{t[2]}", units, days
 
 
